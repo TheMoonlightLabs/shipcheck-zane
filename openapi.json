@@ -1,0 +1,51 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "shipcheck API",
+    "version": "0.1.0",
+    "description": "Zero-dependency Public Distribution & Release Readiness Auditor.",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/TheMoonlightLabs/shipcheck-zane/blob/master/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://an-zane-shipcheck.moonlightlabs.workers.dev",
+      "description": "Public Cloudflare Worker"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": { "200": { "description": "Service is healthy" } }
+      }
+    },
+    "/api/audit": {
+      "post": {
+        "summary": "Audit a repository manifest for public distribution readiness",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": { "type": "array", "items": { "type": "string" } },
+                  "packageJson": { "type": "object" }
+                },
+                "required": ["files"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Release readiness score, grade, badges, and check breakdown" },
+          "400": { "description": "Invalid JSON or missing files array" },
+          "413": { "description": "Payload exceeds 128 KiB limit" }
+        }
+      }
+    }
+  }
+}
