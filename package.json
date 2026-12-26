@@ -1,0 +1,41 @@
+{
+  "name": "@themoonlightlabs/shipcheck",
+  "version": "0.1.0",
+  "description": "Zero-dependency Public Distribution & Release Readiness Auditor (npm tarball, LICENSE, CI/Release, Dockerfile, wrangler.toml, OpenAPI).",
+  "type": "module",
+  "bin": {
+    "shipcheck": "./bin/shipcheck.mjs"
+  },
+  "exports": {
+    ".": "./src/audit.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "release-readiness",
+    "packaging",
+    "npm",
+    "ci",
+    "openapi",
+    "audit",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheMoonlightLabs/shipcheck-zane.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}
